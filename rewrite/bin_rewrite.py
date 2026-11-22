@@ -3,6 +3,7 @@ import os
 import plistlib as pllib
 import shutil
 import json
+from pathlib import Path
 
 from loguru import logger
 
@@ -16,9 +17,8 @@ def lipo(bin_p: str) -> bytes:
     FAT_MAGIC = 0xcafebabe.to_bytes(4, byteorder = 'big')
     FAT_MAGIC_64 = 0xcafebabf.to_bytes(4, byteorder = 'big')
     MH_MAGIC_64 = b'\xcf\xfa\xed\xfe'
-    CPU_TYPE_X86_64 = 0x01000007.to_bytes(4, byteorder = 'big')
     CPU_TYPE_ARM64 = b'\x01\x00\x00\x0c'
-    CPU_TYPE_ARM64_2 = b'\x0c\x00\x00\x01'
+    CPU_TYPE_ARM64_LE = b'\x0c\x00\x00\x01'
 
     with open(bin_p, 'rb') as f:
         kext_bytes = f.read()
@@ -28,27 +28,26 @@ def lipo(bin_p: str) -> bytes:
     if magic in (FAT_MAGIC, FAT_MAGIC_64):
         logger.info("ori binary type: Fat Mach-O")
         arch_n = int.from_bytes(kext_bytes[4:8], byteorder = 'big')
+        arch_size = 32 if magic == FAT_MAGIC_64 else 20
         for i in range(arch_n):
-            arch_header = kext_bytes[8+i*20: 8+(i+1)*20]
+            arch_header = kext_bytes[8+i*arch_size: 8+(i+1)*arch_size]
             cputype = arch_header[0:4]
-            
             if cputype == CPU_TYPE_ARM64:
-                offset = int.from_bytes(arch_header[8:12], byteorder = 'big')
-                size = int.from_bytes(arch_header[12:16], byteorder = 'big')
+                field_size = 8 if magic == FAT_MAGIC_64 else 4
+                offset = int.from_bytes(arch_header[8:8+field_size], byteorder='big')
+                size = int.from_bytes(
+                    arch_header[8+field_size:8+field_size*2], byteorder='big'
+                )
                 return kext_bytes[offset: offset + size]
 
     
     elif magic == MH_MAGIC_64:
         logger.info("ori binary type: Mach-O")
         cpu_type = kext_bytes[4:8]
-        if cpu_type in (CPU_TYPE_ARM64, CPU_TYPE_ARM64_2):
+        if cpu_type == CPU_TYPE_ARM64_LE:
             return kext_bytes    
 
-    logger.error("no suitable arch type")
-    logger.error(magic)
-    logger.error(cpu_type)
-    exit(0)
-    return None
+    raise ValueError(f"no arm64 Mach-O slice found in {bin_p}")
 
 def rewrite(bin_p: str, sym_pair, entitle = 1, cov = 1):
     kext_bytes = lipo(bin_p)
@@ -66,8 +65,7 @@ def rewrite(bin_p: str, sym_pair, entitle = 1, cov = 1):
 
 def save_bin(kext_bytes: bytes, out_p: str):
     if not kext_bytes:
-        logger.error("kext_bytes is null")
-        exit(0)
+        raise ValueError("kext_bytes is empty")
 
     with open(out_p, "wb") as f:
         f.write(kext_bytes)
@@ -100,14 +98,12 @@ def cp_kext_path(input_dir: str, output_dir: str, tgt: str, helper_bundle: str):
             break
         plist_dir = os.path.dirname(plist_dir)
     if not ori_plist_p:
-        logger.error('info.plist not found')
-        exit(0)
+        raise FileNotFoundError('Info.plist not found')
 
     # copy root path
     parkext = tgt.split('/')[0]
     if not parkext.endswith('.kext'):
-        logger.error("invalid tgt path (should ends with .kext): tgt path %s" % tgt)
-        exit(0)
+        raise ValueError("invalid target path (must start with a .kext directory): %s" % tgt)
 
     ori_kext_p = os.path.join(input_dir, parkext)
     new_kext_p = os.path.join(output_dir, parkext)
@@ -128,27 +124,35 @@ if __name__ == '__main__':
     if len(sys.argv) != 2:
         logger.error('usage: python kext_rewrite.py <config-file-path>')
         logger.error('e.g. python kext_rewrite.py ./config.json')
-        exit(0)
+        raise SystemExit(2)
 
-    with open(sys.argv[1]) as f:
+    config_path = Path(sys.argv[1]).resolve()
+    with config_path.open() as f:
         cfg = json.load(f)
 
+    for key in ("input_dir", "output_dir"):
+        path = Path(cfg[key]).expanduser()
+        if not path.is_absolute():
+            path = config_path.parent / path
+        cfg[key] = str(path.resolve())
+
     if (cfg['cov-rewrite'] or cfg['entitle-rewrite']) and not cfg['helper-kext-bundle']:
-        logger.error('[config]: "helper-kext-bundle" can not be none')
-        exit(0)
+        raise ValueError('[config]: "helper-kext-bundle" must not be empty')
 
     if cfg['cov-rewrite'] and not cfg['symbol-pair']:
-        logger.error('[config]: "symbol-pair" can not be none for cov-rewrite')
-        exit(0)
+        raise ValueError('[config]: "symbol-pair" must not be empty for cov-rewrite')
 
     for pair in cfg['symbol-pair']:
         if len(pair['ori_sym']) != len(pair['hooker_sym']):
-            logger.error('[-] cfg["symbol-pair"] {}: len(ori_sym) != len(hooker_sym)'.format(pair))
+            raise ValueError(
+                'cfg["symbol-pair"] requires equal-length symbols: {}'.format(pair)
+            )
 
     for tgt in cfg['patch-targets']:
         if not os.path.exists(os.path.join(cfg["input_dir"], tgt)):
-            logger.error('[-] target not exist ({})'.format(os.path.join(os.path.join(cfg["input_dir"], tgt))))
-            exit(0)
+            raise FileNotFoundError(
+                'target does not exist: {}'.format(os.path.join(cfg["input_dir"], tgt))
+            )
 
         logger.info('[+] edit binary %s' % tgt)
         in_p = cp_kext_path(cfg['input_dir'], cfg['output_dir'], tgt, cfg['helper-kext-bundle'])

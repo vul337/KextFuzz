@@ -14,13 +14,11 @@ cs = Cs(CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN)
 '''
 def edit_got(kext_bytes: bytes, ori_sym: bytes, new_sym: bytes, addrs: list):
     if len(ori_sym) != len(new_sym):
-        logger.error("len(ori_sym) != len(new_sym)")
-        exit()
+        raise ValueError("replacement symbols must have equal lengths")
     
     for addr in addrs:
         if kext_bytes[addr: addr + len(ori_sym)] != ori_sym:
-            logger.error("addr:{} kext_bytes[addr: addr + len(ori_sym)] != ori_sym {}".format(hex(addr), kext_bytes[addr: addr + len(ori_sym)]))
-            exit()
+            raise ValueError("symbol mismatch at {}".format(hex(addr)))
             
         kext_bytes = kext_bytes[:addr] + new_sym + kext_bytes[addr + len(ori_sym): ]
 
@@ -30,8 +28,7 @@ def edit_got(kext_bytes: bytes, ori_sym: bytes, new_sym: bytes, addrs: list):
 
 def edit_bytes(kext_bytes: bytes, start: int, length: int, new: list):
     if (len(new) != length):
-        logger.error("len(new) != len")
-        exit()
+        raise ValueError("replacement instruction has the wrong length")
 
     new_bytes = b''.join([(i).to_bytes(1, byteorder="little") for i in new])
 
@@ -225,7 +222,7 @@ def instrument_x30_pa(kext_bytes: bytes, fileoff: int, filend: int, stub_addr: i
     logger.info("    |- note: retab_list[0:5]: {}".format([hex(i) for i in retab_list[0:5]]))
 
     for ptr in pacibsp_list:
-        edit_inst(kext_bytes, ptr, "nop")
+        kext_bytes = edit_inst(kext_bytes, ptr, "nop")
 
         # search max nine insts
         tgt = 0
@@ -249,8 +246,7 @@ def instrument_x30_pa(kext_bytes: bytes, fileoff: int, filend: int, stub_addr: i
             cov_inst_bytes = b''.join([(i).to_bytes(1, byteorder="little") for i in cov_inst])
             kext_bytes = kext_bytes[:ptr] + kext_bytes[ptr+4: tgt+4] + cov_inst_bytes + kext_bytes[tgt+4:]
         else:
-            logger.error("[-] x30 not on the stack? {}".format(hex(ptr)))
-            exit()
+            raise ValueError("x30 not saved near PACIBSP at {}".format(hex(ptr)))
 
     for ptr in autibsp_list:
         if kext_bytes[ptr + 12: ptr + 16] == b"\x20\x8E\x38\xD4":
@@ -261,22 +257,22 @@ def instrument_x30_pa(kext_bytes: bytes, fileoff: int, filend: int, stub_addr: i
             TBZ  X9, #0x3E, loc_100E4
             BRK  #0xC471
             ''' 
-            edit_inst(kext_bytes, ptr, "nop")
-            edit_inst(kext_bytes, ptr + 4, "nop")
-            edit_inst(kext_bytes, ptr + 8, "nop")
-            edit_inst(kext_bytes, ptr + 12, "nop")
+            kext_bytes = edit_inst(kext_bytes, ptr, "nop")
+            kext_bytes = edit_inst(kext_bytes, ptr + 4, "nop")
+            kext_bytes = edit_inst(kext_bytes, ptr + 8, "nop")
+            kext_bytes = edit_inst(kext_bytes, ptr + 12, "nop")
         elif kext_bytes[ptr + 4: ptr + 8] == b"\xC0\x03\x5F\xD6":
             '''
             autibsp
             ret
             '''
-            edit_inst(kext_bytes, ptr, "nop")
+            kext_bytes = edit_inst(kext_bytes, ptr, "nop")
         else:
-            edit_inst(kext_bytes, ptr, "nop")
+            kext_bytes = edit_inst(kext_bytes, ptr, "nop")
             logger.debug("unknown autibsp pattern: ptr {}".format(hex(ptr)))
 
     for retab in retab_list:
-        edit_inst(kext_bytes, retab, "ret")
+        kext_bytes = edit_inst(kext_bytes, retab, "ret")
 
 
     return kext_bytes
@@ -299,8 +295,7 @@ def edit(kext_bytes: bytes, ori_sym, hooker_sym, sym_addrs: list, stub_addr) -> 
 
 def edit_pac(kext_bytes: bytes, sym_pairs):
     if len(kext_bytes) == 0:
-        logger.error("len(kext_bytes) == 0")
-        exit(0)
+        raise ValueError("kext_bytes is empty")
 
     ori_sym = b''
     hooker_sym = b''
@@ -310,7 +305,11 @@ def edit_pac(kext_bytes: bytes, sym_pairs):
         _hooker_sym = pair['hooker_sym']
 
         if len(_ori_sym) != len(_hooker_sym):
-            logger.error('[-] len(ori_sym) != len(hooker_sym), ({}, {})'.format(_ori_sym, _hooker_sym))
+            raise ValueError(
+                'symbol pair must have equal lengths: ({}, {})'.format(
+                    _ori_sym, _hooker_sym
+                )
+            )
 
         if kext_bytes.find(b'\x00' + _ori_sym.encode('utf-8') + b'\x00') != -1:
             ori_sym = _ori_sym.encode('utf-8')
@@ -321,8 +320,9 @@ def edit_pac(kext_bytes: bytes, sym_pairs):
         addr0 = kext_bytes.find(tgt) + 1
         addr1 = kext_bytes.rfind(tgt) + 1
     else:
-        logger.error('[-] None of the ori symbol has been found. Check the "symbol-pair" entry in config file')
-        exit(0)
+        raise ValueError(
+            'none of the original symbols were found; check "symbol-pair"'
+        )
 
     stub_addr = find_stub(kext_bytes, ori_sym)
     logger.info('[+] target stub_addr 0x%x' % stub_addr)

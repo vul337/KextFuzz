@@ -15,13 +15,11 @@ cs = Cs(CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN)
 '''
 def edit_got(kext_bytes: bytes, ori_sym: bytes, new_sym: bytes, addrs: list):
     if len(ori_sym) != len(new_sym):
-        logger.error("len(ori_sym) != len(new_sym)")
-        exit()
+        raise ValueError("replacement symbols must have equal lengths")
     
     for addr in addrs:
         if kext_bytes[addr: addr + len(ori_sym)] != ori_sym:
-            logger.error("addr:{} kext_bytes[addr: addr + len(ori_sym)] != ori_sym {}".format(hex(addr), kext_bytes[addr: addr + len(ori_sym)]))
-            exit()
+            raise ValueError("symbol mismatch at {}".format(hex(addr)))
             
         kext_bytes = kext_bytes[:addr] + new_sym + kext_bytes[addr + len(ori_sym): ]
 
@@ -79,10 +77,9 @@ if __name__ == "__main__":
         kext_bytes = f.read()
 
     if not type_check(kext_bytes):
-        logger.error("[-] Mach-O file only")
-        exit()
+        raise ValueError("arm64 Mach-O file required")
 
-    kext_bytes = entitle_edit(kext_bytes)
+    kext_bytes = edit_entitle(kext_bytes)
 
     with open(out_p, "wb") as f:
         f.write(kext_bytes)
