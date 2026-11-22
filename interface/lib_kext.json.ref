@@ -1,0 +1,346 @@
+{
+    "AppleUSBHostFrameworkInterfaceClient":{
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/Frameworks/IOUSBHost.framework/Versions/A/IOUSBHost"
+            }
+        ]
+    },
+
+    "AppleUSBHostInterfaceUserClient":{
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/Frameworks/IOUSBHost.framework/Versions/A/IOUSBHost"
+            }
+        ]
+    },
+
+    "AppleUSBHostFrameworkDeviceClient":{
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/Frameworks/IOUSBHost.framework/Versions/A/IOUSBHost"
+            }
+        ]
+    },
+
+    "AppleUSBHostDeviceUserClient":{
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/Frameworks/IOUSBHost.framework/Versions/A/IOUSBHost"
+            }
+        ]
+    },
+
+    "IOHIDResourceDeviceUserClient":{
+        "lib": [
+            {
+                "heuristic_in": "UserDevice",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+            }
+        ]
+    },
+
+    "IOHIDEventServiceFastPathUserClient":{
+        "lib": [
+            {
+                "heuristic_in": "IOHIDEventServiceFastPath",
+                "heuristic_block": "",
+                "lib_p": "../path/to/IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin/Contents/MacOS/IOHIDLib"
+            }
+        ]
+    },
+
+    "IOAudioEngineUserClient":{
+        "lib": [
+            {
+                "heuristic_in": "Engine",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio"
+            }
+        ]
+    },
+
+    "IOSurfaceRootUserClient":{
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface"
+            }
+        ]
+    },
+
+    "IOUserEthernetResourceUserClient":{
+        "lib": [
+            {
+                "heuristic_in": "IOEthernetController",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+            }
+        ]
+    },
+
+    "EndpointSecurityExternalClient":{
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins//usr/lib/libEndpointSecurity.dylib"
+            }
+        ]
+    },
+
+    "EndpointSecurityDriverClient":{
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins//self-added/endpointsecurityd"
+            },
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins//usr/lib/libEndpointSecurity.dylib"
+            }
+        ]
+    },
+
+    "AppleUSBUserHCIUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/Frameworks/IOUSBHost.framework/Versions/A/IOUSBHost"  
+            }
+        ]
+    },
+
+    "AppleJPEGDriverUserClient":{
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins//System/Library/Frameworks/MediaToolbox.framework/Versions/A/MediaToolbox"
+            }
+        ]
+    },
+
+    "AppleCredentialManagerUserClient":{
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/self-added/syspolicyd"
+            }
+        ]
+    },
+
+    "AppleFDEKeyStoreUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/usr/lib/libcsfde.dylib"
+            }
+        ]
+    },
+
+    "AppleKeyStoreUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/PrivateFrameworks/DeviceIdentity.framework/Versions/A/DeviceIdentity"
+            }
+        ]
+    },
+
+    "IOReportUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/usr/lib/libIOReport.dylib"
+            }
+        ]
+    },
+
+    "H11ANEInUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins//System/Library/PrivateFrameworks/ANEServices.framework/Versions/A/ANEServices"
+            }
+        ]
+    },
+
+    "ApplePPMUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/PrivateFrameworks/CPMS.framework/Versions/A/CPMS"
+            }
+        ]
+    },
+
+    "CCLogPipeUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "CCData",
+                "lib_p": "../path/to/bins/System/Library/PrivateFrameworks/CoreCaptureDaemon.framework/Versions/A/CoreCaptureDaemon"
+            }
+        ]
+    },
+
+    "CCDataPipeUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "CCData",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/PrivateFrameworks/CoreCaptureDaemon.framework/Versions/A/CoreCaptureDaemon"
+            }
+        ]
+    },
+
+    "IOMobileFramebufferUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/PrivateFrameworks/IOMobileFramebuffer.framework/Versions/A/IOMobileFramebuffer"
+            }
+        ]
+    },
+
+    "AppleSSEUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "SSE",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/System/Library/PrivateFrameworks/PassKitCore.framework/Versions/A/PassKitCore"
+            }
+        ]
+    },
+
+    "RootDomainUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/bins/self-added/powerd"
+            }
+        ]
+    },
+
+    "IOFramebufferUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/System/Library/Frameworks/CoreDisplay.framework/Versions/A/CoreDisplay"
+            }
+        ]
+    },
+
+    "IONetworkUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "IONetwork",
+                "heuristic_block": "",
+                "lib_p": "../path/to/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+            }
+        ]
+    },
+
+    "IOHIDLibUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "IOHIDQueue",
+                "heuristic_block": "",
+                "lib_p": "../path/to/IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin/Contents/MacOS/IOHIDLib"
+            }
+        ]
+    },
+
+    "IOHIDEventServiceUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "EventService",
+                "heuristic_block": "",
+                "lib_p": "../path/to/IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin/Contents/MacOS/IOHIDLib"
+            }
+        ]
+    },
+
+    "IOHIDUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "IOHID",
+                "heuristic_block": "",
+                "lib_p": "../path/to/dyld_shared_cache/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+            }
+        ]
+    },
+
+    "IOHIDParamUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "IOHID",
+                "heuristic_block": "",
+                "lib_p": "../path/to/dyld_shared_cache/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+            }
+        ]
+    },
+
+    "IOAccelerationUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "IOAccel",
+                "heuristic_block": "",
+                "lib_p": "../path/to/dyld_shared_cache/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+            }
+        ]
+    },
+
+    "IOI2CInterfaceUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "IOI2CSend",
+                "heuristic_block": "",
+                "lib_p": "../path/to/dyld_shared_cache/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+            }
+        ]
+    },
+
+    "IOHIDEventSystemUserClient": {
+        "lib": [
+            {
+                "heuristic_in": "IOHIDEventSystem",
+                "heuristic_block": "",
+                "lib_p": "../path/to/dyld_shared_cache/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+            }
+        ]
+    },
+
+    "IOPCIDiagnosticsClient": {
+        "lib": [
+            {
+                "heuristic_in": "",
+                "heuristic_block": "",
+                "lib_p": "../path/to/dyld_shared_cache/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+            }
+        ]
+    }
+}

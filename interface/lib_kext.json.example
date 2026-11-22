@@ -1,0 +1,8 @@
+{
+  "IOSurfaceRootUserClient": {
+    "library": "bins/IOSurface",
+    "heuristic_include": "",
+    "heuristic_exclude": ""
+  }
+}
+

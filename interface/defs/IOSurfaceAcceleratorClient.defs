@@ -1,0 +1,10 @@
+AppleM2ScalerCSCDriver  IOSurfaceAcceleratorClient  0	0x0	0xffffffff	0x0	0x0	user_capture_surface
+AppleM2ScalerCSCDriver  IOSurfaceAcceleratorClient  1	0x0	0x140	0x0	0x0	user_transform_surface
+AppleM2ScalerCSCDriver  IOSurfaceAcceleratorClient  2	0x0	0x0	0x0	0x0	user_abort_copies
+AppleM2ScalerCSCDriver  IOSurfaceAcceleratorClient  3	0x0	0x0	0x0	0x0	user_abort_captures
+AppleM2ScalerCSCDriver  IOSurfaceAcceleratorClient  4	0x0	0x20	0x0	0x0	user_set_filter
+AppleM2ScalerCSCDriver  IOSurfaceAcceleratorClient  5	0x0	0x0	0x1	0x0	user_get_iosurfaceaccelerator_id
+AppleM2ScalerCSCDriver  IOSurfaceAcceleratorClient  6	0x0	0x8	0x0	0x0	user_get_profiler_database
+AppleM2ScalerCSCDriver  IOSurfaceAcceleratorClient  7	0x1	0x0	0x0	0x0	user_configure_performance_stats
+AppleM2ScalerCSCDriver  IOSurfaceAcceleratorClient  8	0x0	0xfa8	0x0	0x0	user_kernel_tests
+AppleM2ScalerCSCDriver  IOSurfaceAcceleratorClient  9	0x0	0x8	0x0	0x0	user_get_histogram

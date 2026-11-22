@@ -1,0 +1,13 @@
+IOHIDSystem	IOHIDUserClient	0	0	1	0	0	0	createShmem
+IOHIDSystem	IOHIDUserClient	0	1	1	0	0	0	setEventsEnable
+IOHIDSystem	IOHIDUserClient	0	2	1	0	0	0	setCursorEnable
+IOHIDSystem	IOHIDUserClient	0	3	0	36	0	0	extPostEvent
+IOHIDSystem	IOHIDUserClient	0	4	0xffffffff	0	0	0	extSetMouseLocation
+IOHIDSystem	IOHIDUserClient	0	5	1	0	1	0	extGetButtonEventNum
+IOHIDSystem	IOHIDUserClient	0	6	0	8	0	0	extSetBounds
+IOHIDSystem	IOHIDUserClient	0	7	0	0	1	0	extRegisterVirtualDisplay
+IOHIDSystem	IOHIDUserClient	0	8	1	0	0	0	extUnregisterVirtualDisplay
+IOHIDSystem	IOHIDUserClient	0	9	5	0	0	0	extSetVirtualDisplayBounds
+IOHIDSystem	IOHIDUserClient	0	10	0	0	1	0	extGetUserHidActivityState
+IOHIDSystem	IOHIDUserClient	0	11	1	0	0	0	setContinuousCursorEnable
+IOHIDSystem	IOHIDUserClient	0	12	0	12	0	0	extSetOnScreenBounds

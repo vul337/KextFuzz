@@ -3,9 +3,15 @@
 A prototype for the paper [KextFuzz: Fuzzing macOS Kernel EXTensions on Apple Silicon via Exploiting Mitigations [USENIX Security 2023]](https://www.usenix.org/conference/usenixsecurity23/presentation/yin). The code was tested on Apple Silicon macOS 11.5.2.
 Thanks for your attention.
 
-## Prerequirement
+## Prerequisites
 - Apple Silicon Devices / Virtual Machine with macOS 11
 - capstone & keystone
+
+## Kext Interface Inference
+
+The `./interface` directory contains the macOS 11.5.2 user-client interface
+inference tool. See [`interface/README.md`](interface/README.md) for
+setup and usage.
 
 ## Kext Instrumentation & Entitlement Patching
 
@@ -50,7 +56,7 @@ $ kmutil create -a arm64e -z -V release -n boot -B /path/to/your.kc -k /System/L
 3. Enter `bputil -a` to disable boot args restriction.
 4. Reboot to apply above settings.
 5. Boot into recovery mode & open terminal.
-3. Install kernel collection: `kmutil configure-boot -v /Volumes/your-volume -c /path/to/your.kc`.
+6. Install kernel collection: `kmutil configure-boot -v /Volumes/your-volume -c /path/to/your.kc`.
 
 ## Trouble Shooting
 

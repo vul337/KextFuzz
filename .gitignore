@@ -1,12 +1,25 @@
 # python env 
 .env*
+__pycache__/
+*.py[cod]
 
 # macOS env
 .DS_Store
 
 # output
 */output/*
+interface/bins/
+interface/code-snippets/
+interface/lib-info/
+interface/lib_kext.json
 
 # xcode
 xcuserdata
 *.xcworkspace
+
+# IDA databases
+*.i64
+*.id0
+*.id1
+*.nam
+*.til

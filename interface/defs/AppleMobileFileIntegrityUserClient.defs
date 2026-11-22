@@ -1,0 +1,9 @@
+AppleMobileFileIntegrity	AppleMobileFileIntegrityUserClient	0	2	0x0	0xffffffff	0x0	0x0	loadTrustCache
+AppleMobileFileIntegrity	AppleMobileFileIntegrityUserClient	0	3	0x0	0x14	0x0	0x0	loadJitCodeDirectoryHash
+AppleMobileFileIntegrity	AppleMobileFileIntegrityUserClient	0	4	0x0	0x0	0x0	0x0	flushAllValidations
+AppleMobileFileIntegrity	AppleMobileFileIntegrityUserClient	0	5	0x0	0x14	0x0	0x0	loadCompilationServiceCodeDirectoryHash
+AppleMobileFileIntegrity	AppleMobileFileIntegrityUserClient	0	6	0x1	0x14	0x0	0x0	isCdhashInTrustCache
+AppleMobileFileIntegrity	AppleMobileFileIntegrityUserClient	0	7	0x0	0xffffffff	0x0	0x0	loadTrustCache
+AppleMobileFileIntegrity	AppleMobileFileIntegrityUserClient	0	8	0x0	0xffffffff	0x0	0xffffffff	validateSignature
+AppleMobileFileIntegrity	AppleMobileFileIntegrityUserClient	0	9	0x1	0xffffffff	0x0	0x0	setDenylist
+AppleMobileFileIntegrity	AppleMobileFileIntegrityUserClient	0	10	0x0	0x0	0x0	0x0	setPermissiveTCMode

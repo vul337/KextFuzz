@@ -1,0 +1,5 @@
+IONetworkInterface	IONetworkUserClient	0xff000001	0	1	0	0	0	resetNetworkData
+IONetworkInterface	IONetworkUserClient	0xff000001	1	1	0xffffffff	0	0	writeNetworkData
+IONetworkInterface	IONetworkUserClient	0xff000001	2	1	0xffffffff	0	0	readNetworkData
+IONetworkInterface	IONetworkUserClient	0xff000001	3	1	0	1	0	getNetworkDataCapacity
+IONetworkInterface	IONetworkUserClient	0xff000001	4	0	0xffffffff	0	4	getNetworkDataHandle

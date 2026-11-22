@@ -1,0 +1,5 @@
+IOUserEthernetResource	IOUserEthernetResourceUserClient	0	0	0x0	0xffffffff	0x1	0x0	_createController
+IOUserEthernetResource	IOUserEthernetResourceUserClient	0	1	0x1	0x0	0x0	0x0	_setLinkStatus
+IOUserEthernetResource	IOUserEthernetResourceUserClient	0	2	0x0	0x0	0x1	0x0	_getEnableState
+IOUserEthernetResource	IOUserEthernetResourceUserClient	0	3	0x0	0x0	0x0	0x0	_terminateController
+IOUserEthernetResource	IOUserEthernetResourceUserClient	0	4	0x1	0x0	0x0	0x0	_setIfpPowerSavings

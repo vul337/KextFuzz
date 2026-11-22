@@ -1,0 +1,379 @@
+resource connlib_IOSurfaceRootUserClient[int32]
+syz_IOServiceMatch_d$IOSurfaceRootUserClient_lib(s_name ptr[in, string["IOSurfaceRoot"]], type const[0x0]) connlib_IOSurfaceRootUserClient
+
+resource key_global0[int32]
+
+resource key0_IOSurfaceRootUserClient_sel24[int32]
+
+syz_IOCM$IOSurfaceRootUserClient_s_create_surface_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[0], isc const[0], isc_len const[0], istr ptr[in, IOSurfaceRootUserClient_sel0_v0_istr], istr_len bytesize[istr], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0, 0x3d8]], ostr_len ptr[inout, const[0xf60, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_release_surface_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[1], isc ptr[in, IOSurfaceRootUserClient_sel1_v0_isc], isc_len const[1], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_lock_surface_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[2], isc const[0], isc_len const[0], istr ptr[in, IOSurfaceRootUserClient_sel2_v0_istr], istr_len const[12], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0, 0x3d8]], ostr_len ptr[inout, const[0xf60, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_unlock_surface_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[3], isc const[0], isc_len const[0], istr ptr[in, IOSurfaceRootUserClient_sel3_v0_istr], istr_len const[12], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0, 0x1]], ostr_len ptr[inout, const[0x4, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_lookup_surface_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[4], isc ptr[in, IOSurfaceRootUserClient_sel4_v0_isc], isc_len const[1], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0, 0x3d8]], ostr_len ptr[inout, const[0xf60, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_set_ycbcrmatrix_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[5], isc ptr[in, IOSurfaceRootUserClient_sel5_v0_isc], isc_len const[2], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_create_surface_fast_path_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[6], isc const[0], isc_len const[0], istr ptr[in, IOSurfaceRootUserClient_sel6_v0_istr], istr_len const[32], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0, 0x3d8]], ostr_len ptr[inout, const[0xf60, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_create_surface_client_mem_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[7], isc ptr[in, IOSurfaceRootUserClient_sel7_v0_isc], isc_len const[2], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0, 0x3d8]], ostr_len ptr[inout, const[0xf60, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_get_ycbcrmatrix_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[8], isc ptr[in, array[int64, 1]], isc_len const[1], istr const[0], istr_len const[0], osc ptr[out, array[key_global0, 0x2]], osc_len ptr[inout, const[0x1, int32]], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_set_value_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[9], isc const[0], isc_len const[0], istr ptr[in, IOSurfaceRootUserClient_sel9_v0_istr], istr_len bytesize[istr], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0, 0x1]], ostr_len ptr[inout, const[0x4, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_get_value_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[10], isc const[0], isc_len const[0], istr ptr[in, IOSurfaceRootUserClient_sel10_v0_istr], istr_len bytesize[istr], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0]], ostr_len ptr[inout, bytesize[ostr, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_remove_value_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[11], isc const[0], isc_len const[0], istr ptr[in, IOSurfaceRootUserClient_sel11_v0_istr], istr_len bytesize[istr], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0, 0x1]], ostr_len ptr[inout, const[0x4, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_bind_accel_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[12], isc ptr[in, IOSurfaceRootUserClient_sel12_v0_isc], isc_len const[3], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_get_limits_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[13], isc const[0], isc_len const[0], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0, 0x6]], ostr_len ptr[inout, const[0x18, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_increment_surface_use_count_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[14], isc ptr[in, IOSurfaceRootUserClient_sel14_v0_isc], isc_len const[1], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_decrement_surface_use_count_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[15], isc ptr[in, IOSurfaceRootUserClient_sel15_v0_isc], isc_len const[1], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_get_surface_use_count_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[16], isc ptr[in, array[int64, 1]], isc_len const[1], istr const[0], istr_len const[0], osc ptr[out, array[key_global0, 0x2]], osc_len ptr[inout, const[0x1, int32]], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_set_surface_notify_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[17], isc const[0], isc_len const[0], istr ptr[in, array[int64, 24]], istr_len const[24], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_remove_surface_notify_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[18], isc const[0], isc_len const[0], istr ptr[in, IOSurfaceRootUserClient_sel18_v0_istr], istr_len const[24], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_log_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[19], isc const[0], isc_len const[0], istr ptr[in, array[int8]], istr_len bytesize[istr], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_set_purgeable_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[20], isc ptr[in, IOSurfaceRootUserClient_sel20_v0_isc], isc_len const[2], istr const[0], istr_len const[0], osc ptr[out, array[key_global0, 0x2]], osc_len ptr[inout, const[0x1, int32]], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_set_ownership_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[21], isc ptr[in, IOSurfaceRootUserClient_sel21_v0_isc], isc_len const[4], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_set_tiled_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[22], isc ptr[in, IOSurfaceRootUserClient_sel22_v0_isc], isc_len const[2], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_is_tiled_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[23], isc ptr[in, IOSurfaceRootUserClient_sel23_v0_isc], isc_len const[1], istr const[0], istr_len const[0], osc ptr[out, array[key_global0, 0x2]], osc_len ptr[inout, const[0x1, int32]], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_set_timestamp_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[24], isc const[0], isc_len const[0], istr ptr[in, IOSurfaceRootUserClient_sel24_v0_istr], istr_len bytesize[istr], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_get_tile_format_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[25], isc ptr[in, IOSurfaceRootUserClient_sel25_v0_isc], isc_len const[1], istr const[0], istr_len const[0], osc ptr[out, array[key_global0, 0x2]], osc_len ptr[inout, const[0x1, int32]], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_get_data_value_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[26], isc const[0], isc_len const[0], istr ptr[in, IOSurfaceRootUserClient_sel26_v0_istr], istr_len bytesize[istr], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0]], ostr_len ptr[inout, bytesize[ostr, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_set_bulk_attachments_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[27], isc const[0], isc_len const[0], istr ptr[in, IOSurfaceRootUserClient_sel27_v0_istr], istr_len const[128], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_get_bulk_attachments_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[28], isc ptr[in, array[int64, 1]], isc_len const[1], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0, 0x20]], ostr_len ptr[inout, const[0x80, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_prefetch_pages_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[29], isc ptr[in, IOSurfaceRootUserClient_sel29_v0_isc], isc_len const[2], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_gather_iosurface_data_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[30], isc ptr[in, IOSurfaceRootUserClient_sel30_v0_isc], isc_len const[1], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0]], ostr_len ptr[inout, bytesize[ostr, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_set_compressed_tile_data_region_memory_used_of_plane_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[31], isc ptr[in, IOSurfaceRootUserClient_sel31_v0_isc], isc_len const[3], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_get_graphics_comm_page_address_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[32], isc const[0], isc_len const[0], istr const[0], istr_len const[0], osc ptr[out, array[key_global0, 0x2]], osc_len ptr[inout, const[0x1, int32]], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_set_indexed_timestamp_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[33], isc ptr[in, IOSurfaceRootUserClient_sel33_v0_isc], isc_len const[3], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_lookup_surface_from_port_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[34], isc ptr[in, IOSurfaceRootUserClient_sel34_v0_isc], isc_len const[1], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0, 0x3d8]], ostr_len ptr[inout, const[0xf60, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_create_port_from_surface_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[35], isc ptr[in, IOSurfaceRootUserClient_sel35_v0_isc], isc_len const[2], istr const[0], istr_len const[0], osc ptr[out, array[key_global0, 0x2]], osc_len ptr[inout, const[0x1, int32]], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_create_shared_event_v0_0(conn connlib_IOSurfaceRootUserClient, sel const[36], isc const[0], isc_len const[0], istr const[0], istr_len const[0], osc ptr[out, array[key0_IOSurfaceRootUserClient_sel24, 0x2]], osc_len ptr[inout, const[0x1, int32]], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_create_shared_event_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[36], isc const[0], isc_len const[0], istr const[0], istr_len const[0], osc ptr[out, array[key_global0, 0x2]], osc_len ptr[inout, const[0x1, int32]], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_signal_shared_event_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[37], isc ptr[in, IOSurfaceRootUserClient_sel37_v0_isc], isc_len const[2], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_query_shared_event_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[38], isc ptr[in, IOSurfaceRootUserClient_sel38_v0_isc], isc_len const[1], istr const[0], istr_len const[0], osc ptr[out, array[key_global0, 0x4]], osc_len ptr[inout, const[0x2, int32]], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_query_shared_event_v1_2(conn connlib_IOSurfaceRootUserClient, sel const[38], isc ptr[in, IOSurfaceRootUserClient_sel38_v1_isc], isc_len const[1], istr const[0], istr_len const[0], osc ptr[out, array[key_global0, 0x4]], osc_len ptr[inout, const[0x2, int32]], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_query_shared_event_v2_2(conn connlib_IOSurfaceRootUserClient, sel const[38], isc ptr[in, IOSurfaceRootUserClient_sel38_v2_isc], isc_len const[1], istr const[0], istr_len const[0], osc ptr[out, array[key_global0, 0x4]], osc_len ptr[inout, const[0x2, int32]], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_notify_shared_event_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[39], isc ptr[in, IOSurfaceRootUserClient_sel39_v0_isc], isc_len const[5], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_notify_shared_event_v1_2(conn connlib_IOSurfaceRootUserClient, sel const[39], isc ptr[in, IOSurfaceRootUserClient_sel39_v1_isc], isc_len const[5], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_add_shared_event_notification_port_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[40], isc const[0], isc_len const[0], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_remove_shared_event_notification_port_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[41], isc ptr[in, IOSurfaceRootUserClient_sel41_v0_isc], isc_len const[1], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_signal_shared_event_operation_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[42], isc ptr[in, IOSurfaceRootUserClient_sel42_v0_isc], isc_len const[4], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_set_gpu_policy_dict_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[43], isc const[0], isc_len const[0], istr ptr[in, IOSurfaceRootUserClient_sel43_v0_istr], istr_len bytesize[istr], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_get_pid_gpu_policy_dict_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[44], isc ptr[in, IOSurfaceRootUserClient_sel44_v0_isc], isc_len const[1], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr ptr[out, array[key_global0]], ostr_len ptr[inout, bytesize[ostr, int32]])
+syz_IOCM$IOSurfaceRootUserClient_s_set_detach_mode_code_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[45], isc ptr[in, IOSurfaceRootUserClient_sel45_v0_isc], isc_len const[4], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_set_detach_mode_code_v1_2(conn connlib_IOSurfaceRootUserClient, sel const[45], isc ptr[in, IOSurfaceRootUserClient_sel45_v1_isc], isc_len const[4], istr const[0], istr_len const[0], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+syz_IOCM$IOSurfaceRootUserClient_s_set_image_origin_and_extents_v0_2(conn connlib_IOSurfaceRootUserClient, sel const[46], isc const[0], isc_len const[0], istr ptr[in, IOSurfaceRootUserClient_sel46_v0_istr], istr_len const[28], osc const[0], osc_len const[0], ostr const[0], ostr_len const[0])
+
+IOSurfaceRootUserClient_sel31_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+	arg_1_2		int32
+	unk_3		array[int8, 4]
+	arg_2_4		int64
+} [packed]
+
+IOSurfaceRootUserClient_sel25_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel46_v0_istr {
+	key_global0_0	key_global0
+	arg_1_1		int32
+	arg_2_2		int32
+	arg_3_3		int32
+	arg_4_4		int32
+	arg_5_5		int32
+	arg_6_6		int32
+} [packed]
+
+IOSurfaceRootUserClient_sel7_v0_isc {
+	unk	int64
+	arg_1_1	int64
+} [packed]
+
+IOSurfaceRootUserClient_sel44_v0_isc {
+	unkfunc_0	array[int8, 4]
+	unk_1		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel27_v0_istr {
+	arg_1_0	array[int8, 104]
+	arg_2_1	ptr[in, array[int8]]
+	unk_2	array[int8, 4]
+	unk_3	array[int8, 4]
+	arg_1_4	array[int8, 8]
+} [packed]
+
+IOSurfaceRootUserClient_sel30_v0_isc {
+	unk_0	array[int8, 4]
+	unk_1	array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel11_v0_istr {
+	key_global0_0	key_global0
+	align_1		const[0, int32]
+	unk_2		array[int8, 4]
+	unkfunc_3	array[int8, 1]
+} [packed]
+
+IOSurfaceRootUserClient_sel39_v0_isc {
+	arg_2_0			int32
+	unk_1			array[int8, 4]
+	ptr_key_global_2	ptr[in, key_global0]
+	arg_1_3			ptr[in, array[int8]]
+	ptr_unkfunc_4		ptr[in, array[int8]]
+	arg_3_5			int64
+} [packed]
+
+IOSurfaceRootUserClient_sel41_v0_isc {
+	ptr_key_global_0	ptr[in, key_global0]
+} [packed]
+
+IOSurfaceRootUserClient_sel2_v0_istr {
+	key_global0_0	key_global0
+	arg_1_1		int32
+	unk_2		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel24_v0_istr3 {
+	prefix	stringnoz["<array>"]
+	entry	array[cfstring]
+	suffix	string["</array>"]
+} [packed]
+
+IOSurfaceRootUserClient_sel24_v0_istr {
+	key_global0_0	key_global0
+	align_1		const[0, int32]
+	arg_3_2		ptr[in, array[int8]]
+	cfvar_3		IOSurfaceRootUserClient_sel24_v0_istr3
+} [packed]
+
+IOSurfaceRootUserClient_sel12_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+	arg_1_2		int32
+	unk_3		array[int8, 4]
+	arg_2_4		int32
+	unk_5		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel29_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+	arg_1_2		int32
+	unk_3		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel4_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel21_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+	arg_1_2		int32
+	unk_3		array[int8, 4]
+	arg_2_4		int32
+	unkfunc_5	array[int8, 4]
+	arg_3_6		int32
+	unk_7		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel6_v0_istr {
+	arg_5_0		ptr[in, array[int8]]
+	key_global0_1	key_global0
+	arg_1_2		int32
+	arg_2_3		int32
+	unk_4		array[int8, 4]
+	arg_3_5		int32
+	arg_4_6		int32
+} [packed]
+
+IOSurfaceRootUserClient_sel10_v0_istr {
+	key_global0_0	key_global0
+	unk_1		array[int8, 5]
+} [packed]
+
+IOSurfaceRootUserClient_sel35_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+	arg_1_2		ptr[in, array[int8]]
+} [packed]
+
+IOSurfaceRootUserClient_sel39_v1_isc {
+	arg_1_0			int32
+	unk_1			array[int8, 4]
+	ptr_key_global_2	ptr[in, key_global0]
+	unk_3			array[int8, 8]
+	ptr_unkfunc_4		ptr[in, array[int8]]
+	arg_2_5			int64
+} [packed]
+
+IOSurfaceRootUserClient_sel18_v0_istr {
+	unk_0			array[int8, 8]
+	ptr_key_global_1	ptr[in, key_global0]
+	unk_2			array[int8, 8]
+} [packed]
+
+IOSurfaceRootUserClient_sel38_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel33_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+	arg_1_2		int64
+	arg_2_3		int64
+} [packed]
+
+IOSurfaceRootUserClient_sel15_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel3_v0_istr {
+	key_global0_0	key_global0
+	arg_1_1		int32
+	unk_2		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel45_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 20]
+	ptr_unkfunc_2	ptr[in, array[int8]]
+} [packed]
+
+IOSurfaceRootUserClient_sel42_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+	arg_3_2		int64
+	arg_1_3		int32
+	unk_4		array[int8, 4]
+	arg_2_5		int64
+} [packed]
+
+IOSurfaceRootUserClient_sel14_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel1_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel22_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+	arg_1_2		ptr[in, array[int8]]
+} [packed]
+
+IOSurfaceRootUserClient_sel0_v0_istr0 {
+	unk_prefix	stringnoz["<dict>"]
+	unk_entry1	array[string_number]
+	unk_entry2	array[string_string]
+	unk_suffix	string["</dict>"]
+} [packed]
+
+IOSurfaceRootUserClient_sel0_v0_istr {
+	cfvar_0	IOSurfaceRootUserClient_sel0_v0_istr0
+} [packed]
+
+IOSurfaceRootUserClient_sel9_v0_istr2 {
+	prefix	stringnoz["<array>"]
+	entry	array[cfstring]
+	suffix	string["</array>"]
+} [packed]
+
+IOSurfaceRootUserClient_sel9_v0_istr {
+	key_global0_0	key_global0
+	align_1		const[0, int32]
+	cfvar_2		IOSurfaceRootUserClient_sel9_v0_istr2
+} [packed]
+
+IOSurfaceRootUserClient_sel34_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel20_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+	arg_1_2		int32
+	unk_3		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel43_v0_istr0 {
+	unk_prefix	stringnoz["<dict>"]
+	unk_entry1	array[string_number]
+	unk_entry2	array[string_string]
+	unk_suffix	string["</dict>"]
+} [packed]
+
+IOSurfaceRootUserClient_sel43_v0_istr {
+	cfvar_0	IOSurfaceRootUserClient_sel43_v0_istr0
+} [packed]
+
+IOSurfaceRootUserClient_sel45_v1_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+	arg_1_2		int64
+	arg_2_3		int64
+	unk_4		array[int8, 8]
+} [packed]
+
+IOSurfaceRootUserClient_sel26_v0_istr2 {
+	unk_prefix	stringnoz["<dict>"]
+	unk_entry1	array[string_number]
+	unk_entry2	array[string_string]
+	unk_suffix	string["</dict>"]
+} [packed]
+
+IOSurfaceRootUserClient_sel26_v0_istr {
+	key_global0_0	key_global0
+	align_1		const[0, int32]
+	cfvar_2		IOSurfaceRootUserClient_sel26_v0_istr2
+} [packed]
+
+IOSurfaceRootUserClient_sel38_v1_isc {
+	key0_IOSurfaceRootUserClient_sel24_0	key0_IOSurfaceRootUserClient_sel24
+	unk_1					array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel23_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel38_v2_isc {
+	arg_2_0	array[int8, 4]
+	unk_1	array[int8, 4]
+} [packed]
+
+IOSurfaceRootUserClient_sel37_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+	arg_2_2		ptr[in, array[int8]]
+} [packed]
+
+IOSurfaceRootUserClient_sel5_v0_isc {
+	key_global0_0	key_global0
+	unk_1		array[int8, 4]
+	arg_1_2		int32
+	unk_3		array[int8, 4]
+} [packed]
+
+string_number {
+	key	cfstring
+	value	cfnumber
+} [packed]
+
+string_string {
+	key	cfstring
+	value	cfstring
+} [packed]
+
+cfstring {
+	prefix	stringnoz["<string>"]
+	value	stringnoz[IOSurfaceRootUserClient_strs]
+	suffix	stringnoz["</string>"]
+} [packed]
+
+IOSurfaceRootUserClient_strs = "aSDb", "aS0d", "dSpd", "dSld", "P^UdS", "aSTk", "fS<k", "fSDl", "aS(d", "gSpf", "gSXg", "lhS(i", "aSLj", "aSlj", "eSlj", "aSHI", "PtAdS", "QdS", "P{EgSl", "mfSt", "PA8dS", "PdS", "IOSurfaceAllocSize", "IOSurfaceWidth", "IOSurfaceHeight", "IOSurfaceBytesPerRow", "IOSurfaceBytesPerElement", "IOSurfaceElementWidth", "IOSurfaceElementHeight", "IOSurfaceOffset", "IOSurfacePlaneInfo", "IOSurfacePlaneWidth", "IOSurfacePlaneHeight", "IOSurfacePlaneBytesPerRow", "IOSurfacePlaneOffset", "IOSurfacePlaneSize", "IOSurfacePlaneBase", "IOSurfacePlaneBitsPerElement", "IOSurfacePlaneBytesPerElement", "IOSurfacePlaneElementWidth", "IOSurfacePlaneElementHeight", "IOSurfaceCacheMode", "IOSurfacePixelFormat", "IOSurfacePixelSizeCastingAllowed", "IOSurfaceProtectionOptions", "IOSurfacePlaneComponentBitDepths", "IOSurfacePlaneComponentBitOffsets", "IOSurfacePlaneComponentNames", "IOSurfacePlaneComponentTypes", "IOSurfacePlaneComponentRanges", "IOSurfaceSubsampling", "IOSurface.port", "IOSurfaceClass", "IOSurfaceIsGlobal", "IOSurfaceMemoryRegion", "IOSurfaceAddress", "IOSurfaceAddressRanges", "IOSurfaceAddressOffset", "IOSurfaceDirection", "IOSurfaceType", "IOSurfaceColorSpace", "IOSurfaceGammaLevel", "IOSurfaceICCProfile", "IOSurfaceYCbCrMatrix", "ITU_R_709_2", "ITU_R_601_4", "SMPTE_240M_1995", "DCI_P3", "P3_D65", "IOSurfaceColorPrimaries", "EBU_3213", "SMPTE_C", "JEDEC_P22", "ITU_R_2020", "IOSurfaceTransferFunction", "UseGamma", "SMPTE_ST_2084_PQ", "SMPTE_ST_428_1", "ITU_R_2100_HLG", "sRGB", "Linear", "aYCC", "IOSurfaceCleanAperture", "Width", "Height", "HorizontalOffset", "VerticalOffset", "IOSurfaceFieldCount", "IOSurfaceFieldDetail", "TemporalTopFirst", "TemporalBottomFirst", "SpatialFirstLineEarly", "SpatialFirstLineLate", "IOSurfacePixelAspectRatio", "HorizontalSpacing", "VerticalSpacing", "IOSurfaceChromaLocationTopField", "IOSurfaceChromaLocationBottomField", "Left", "Center", "TopLeft", "BottomLeft", "Bottom", "IOSurfaceChromaSubsampling", "HDRImageStatisticsInfoRaw", "HDRImageStatisticsInfoFiltered", "TransferFunction", "Average", "Minimum", "Maximum", "IOSurfaceCoreSurfaceLegacy", "IOSurfaceBufferTileMode", "IOSurfacePreallocPages", "IOSurfaceDisplayDitherThresholds", "IOSurfaceDisplayDitherYThresholds", "IOSurfaceDisplayDitherCbThresholds", "IOSurfaceDisplayDitherCrThresholds", "IOSurfaceTimingInfo", "IOSurfaceGPUTimes", "IOSurfaceDisplayTimes", "IOSurfaceScalerTimes", "IOSurfaceEncoderTimes", "IOSurfaceDecoderTimes", "kIOSurfaceTouchEventTimes", "IOSurfaceMapCacheAttribute", "IOSurfaceBufferTileFormat", "IOFenceAllowTearing", "IOSurfacePrefetchPages", "IOSurfacePurgeWhenNotInUse", "CreationProperties", "IsDisplayable", "IOSurfaceName", "IOSurfaceNonPurgeable", "IOSurfaceEDRFactor", "IOSurfaceUseReserve", "IOSurfaceAllocateFromSuperbuffer", "IOSurfaceSuperbuffer", "IOSurfaceSysMemOnly", "IOSurfaceIsPrivate", "IOSurfacePlaneCompressedTileWidth", "IOSurfacePlaneCompressedTileHeight", "IOSurfacePlaneCompressedTileHeaderRegionOffset", "IOSurfacePlaneCompressedTileDataRegionOffset", "IOSurfacePlaneCompressionType", "IOSurfacePlaneCompressionFootprint", "IOSurfacePlaneBytesPerCompressedTileHeader", "IOSurfacePlaneWidthInCompressedTiles", "IOSurfacePlaneHeightInCompressedTiles", "IOSurfacePlaneBytesPerRowOfCompressedTileHeaderGroups", "IOSurfacePlaneHTPCPredictionSelector", "IOSurfacePlaneHTPCVerticalHeaderGroupingMode", "IOSurfacePlaneHorizontalPixelOffsetWithinCompressedTileArray", "IOSurfacePlaneVerticalPixelOffsetWithinCompressedTileArray", "IOSurfaceAddressFormat", "IOSurfacePlaneBytesPerTileData", "IOSurfacePlaneBytesPerRowOfTileData", "IOSurfacePlaneExtendedPixelsOnLeft", "IOSurfacePlaneExtendedPixelsOnRight", "IOSurfacePlaneExtendedPixelsOnTop", "IOSurfacePlaneExtendedPixelsOnBottom", "IOSurfaceRoot", "IOService", "IOUserClientCreator", "_iosConnectInitalize", "com.apple.iokit.IOSurface", "GPUSelectionPolicy", "gpu-policies", "com.apple.gpu", "com.apple.opengl", "bundle", "_NSURLApplicationPrefersExternalGPUKey", "preferRemovable", "app-property", "gpu-policies-info", "iokit-float", "IOSurfaceEventNotification", "IOSurfaceSharedEventAddListener", "wakePort", "IOSurfaceSharedEventAddEventListener", "_ioSurfaceEventNotificationCallback", "block", "_ioSurfaceEventNotificationCallback2", "com.apple.IOSurfaceRemoteServer", "IOSurfaceRemoteServer.m", "IOSurfaceRemoteMethodInitialize", "IOSurfaceRemoteMethodGetDebugInfo", "IOSurfaceRemoteMethodClientCreate", "IOSurfaceRemoteMethodClientRelease", "IOSurfaceRemoteMethodClientLock", "IOSurfaceRemoteMethodClientUnlock", "IOSurfaceRemoteMethodClientGetPlaneState", "IOSurfaceRemoteMethodClientBindAccel", "IOSurfaceRemoteMethodClientNeedsBindAccel", "IOSurfaceRemoteMethodClientSetValue", "IOSurfaceRemoteMethodClientCopyAllValues", "IOSurfaceRemoteMethodClientRemoveValue", "IOSurfaceRemoteMethodClientRemoveAllValues", "IOSurfaceRemoteMethodClientSetPurgeable", "IOSurfaceRemoteMethodClientCreateMachPort", "IOSurfaceRemoteMethodClientIncrementUseCount", "IOSurfaceRemoteMethodClientDecrementUseCount", "IOSurfaceRemoteMethodClientIsInUse", "IOSurfaceRemoteMethodClientCopyDataValueBytes", "IOSurfaceRemoteMethodClientSignalEvent", "IOSurfaceRemoteMethodClientSetBulkAttachments", "IOSurfaceRemoteMethodClientGetBulkAttachments", "DebugLogBlock", "DebugLogQueue", "isSetValues", "value", "BasicInfo", "Layout", "IOSurfaceNotifier", "com.apple.IOSurface.Remote", "Method", "SurfaceID", "ErrorCode", "SurfaceState", "PlaneState", "MemoryObject", "Limits", "LookupID", "PropertiesDictionary", "Options", "PlaneIndex", "PropertyKey", "BufferSize", "Buffer", "NewState", "OldState", "MachPort", "IsInUse", "EventValue", "EventOperation", "EventPort", "AcceleratorID", "AcceleratorField", "NeedsBindAccelerator", "SetExtraData", "GetExtraData", "CleanAperture", "PixelAspectRatio", "GammaLevel", "FieldCount", "FieldDetail", "YCbCrMatrixIndex", "ColorPrimariesIndex", "TransferFunctionIndex", "ChromaLocationTopField", "ChromaLocationBottomField", "ChromaSubsampling", "MasteringDisplayColorVolume", "ContentLightLevelInfo", "EDRFactor", "PremultipliedAlpha", "DebugSurfaceIDList", "DebugSurfaceRefCount", "ExtraData", "ProtocolVersion", "ClientProvidedShmem", "IOSurfaceRemoteProtocol.m", "dict", "object", "8H~k", "xI~k", "PI~k"
